@@ -1,7 +1,7 @@
 // Prece Espírita Diária (versão com assinatura): o app abre sem internet depois da primeira visita.
 // As preces vêm do Supabase e nunca passam por este cache; o próprio app guarda a cópia do assinante.
-const V = 'prece-v4';
-const BASE = ['./', 'index.html', 'manifest.webmanifest', 'favicon.png', 'icones/icone-192.png', 'icones/icone-512.png', 'icones/apple-touch-icon.png', 'vendor/supabase.js'];
+const V = 'prece-v5';
+const BASE = ['./', 'index.html', 'manifest.webmanifest', 'favicon.png', 'icone-192.png', 'icone-512.png', 'apple-touch-icon.png', 'supabase.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(BASE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
