@@ -45,6 +45,7 @@ main{max-width:720px;margin:0 auto;padding:0 20px 40px}
 .prayer p:last-child{font-weight:600;margin:0}
 .to{color:var(--soft);font-size:15px;margin:26px 0 0}
 .big .prayer{font-size:clamp(25px,5.6vw,29px)}.big .refl{font-size:20px}
+.convite{background:var(--panel);border-radius:18px;padding:22px;margin:0 0 30px;text-align:center}.convite p{font-size:20px;margin:0 0 14px}.convite .btn{background:var(--acc);border-color:var(--acc);color:#fff;font-size:19px;min-height:54px;padding:12px 28px;width:100%;max-width:340px}.convite[hidden]{display:none}.topo{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));z-index:2;background:rgba(255,255,255,.92);color:#1d2440;border:0;font-size:17px;min-height:46px;padding:8px 20px;box-shadow:0 2px 10px rgba(10,15,40,.25)}.topo:hover{background:#fff}.topo[hidden]{display:none}.aviso{background:var(--panel);border-radius:14px;padding:12px 16px;margin:16px 0 0;font-size:17px}.aviso[hidden],.lockbox[hidden]{display:none}.aviso a{color:var(--acc);font-weight:600}.lockbox{background:var(--panel);border-radius:18px;padding:22px;margin:0 0 28px;display:flex;flex-direction:column;gap:12px}.lockbox p{margin:0}.lk1{font-size:20px;font-weight:600}.list .lkd span::before{content:"🔒 ";font-size:15px}.previa{margin:0 0 6px}.previa[hidden]{display:none}.ptit{font-weight:600;margin:16px 0 6px}.temas{color:var(--soft);font-size:17px;margin:0}.gate ul.lock,ul.lock{list-style:none;padding:0;margin:0}ul.lock li{padding:8px 0 8px 30px;border-bottom:1px solid var(--line);position:relative}ul.lock li::before{content:"🔒";position:absolute;left:0;top:8px;font-size:16px}.lar.so-roteiro>.sm,.lar.so-roteiro>.list{display:none}.convite p.doa{font-size:16px;color:var(--soft);margin:14px 0 0}
 .refl{background:var(--panel);border-radius:18px;padding:22px 22px 18px;margin:0 0 24px}
 .refl h2{font:600 26px/1.1 "Cormorant Garamond",Georgia,serif;margin:0 0 10px}
 .refl p{margin:0 0 12px}
@@ -72,8 +73,9 @@ footer a{color:var(--acc)}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.on{opacity:1}
 .sm{font-size:16px;color:var(--soft)}
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--panel);border-radius:999px;padding:4px;margin:22px 0 0}
-.tabs button{border:0;background:transparent;min-height:54px;padding:6px 8px;line-height:1.2;font-size:16px}
+.tabs{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.8fr) minmax(0,1.25fr);gap:4px;background:var(--panel);border-radius:999px;padding:4px;margin:22px 0 0}
+.tabs button{border:0;background:transparent;min-height:54px;padding:6px 4px;line-height:1.2;font-size:16px;white-space:nowrap}
+@media(max-width:380px){.tabs button{font-size:15px}}
 .tabs button[aria-selected=true]{background:var(--acc);color:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
 .chips[hidden],.nav2[hidden],.nav[hidden]{display:none}
@@ -137,6 +139,7 @@ footer a{color:var(--acc)}
 <path d="M0 235 C60 210 120 215 190 232 S320 215 400 228 V300 H0Z" fill="var(--hill2)"/>
 <path d="M0 262 C90 245 170 255 250 262 S360 252 400 258 V300 H0Z" fill="var(--hill3)"/>
 </svg>
+<button class="topo" id="contaTopo" type="button">Entrar</button>
 <div class="head">
 <p class="date" id="date">Hoje</p>
 <h1 id="theme">Prece de hoje</h1>
@@ -146,9 +149,11 @@ footer a{color:var(--acc)}
 <main>
 <div class="tabs" role="tablist">
 <button id="tDia" role="tab" aria-selected="true">Prece do dia</button>
-<button id="tTema" role="tab" aria-selected="false">Procurar prece</button>
+<button id="tTema" role="tab" aria-selected="false">Buscar</button>
 <button id="tLar" role="tab" aria-selected="false">Evangelho no Lar</button>
 </div>
+
+<p class="aviso" id="aviso" hidden><span id="avisoTxt"></span> <a class="assinar" href="#" target="_blank" rel="noopener">Quero assinar</a></p>
 
 <section class="lar" id="lar" hidden>
 <h2>Como fazer o Evangelho no Lar</h2>
@@ -177,6 +182,31 @@ footer a{color:var(--acc)}
 <section class="gate" id="gate" hidden>
 <h2>Esta parte é para assinantes</h2>
 <p id="gateTxt"></p>
+<div class="previa" id="previaBusca">
+<p class="ptit">São 390 preces, separadas por tema:</p>
+<p class="temas">Ansiedade · Medo · Desânimo · Tristeza · Saudade e luto · Doença e cura · Solidão · Culpa · Mágoa e perdão · Raiva e impaciência · Família e relacionamentos · Trabalho e dinheiro · Estudos · Decisões · Vícios · Fé · Proteção · Gratidão · Fazer o bem · Começar o dia · Antes de dormir · Datas especiais · Evangelho no Lar · Casa espírita</p>
+<p class="ptit">Algumas das preces que você encontra:</p>
+<ul class="lock">
+<li>Prece para Acalmar a Ansiedade</li>
+<li>Prece pela Recuperação após uma Cirurgia</li>
+<li>Prece na Saudade de Quem Partiu</li>
+<li>Prece por um Filho Distante</li>
+<li>Prece pelos Netos</li>
+<li>Prece por Quem Perdeu o Emprego depois dos Cinquenta</li>
+<li>Prece Antes de Dormir</li>
+</ul>
+</div>
+<div class="previa" id="previaLar">
+<p class="ptit">Preces para cada momento da reunião:</p>
+<ul class="lock">
+<li>Prece de Abertura com as Crianças</li>
+<li>Vibrações do Evangelho no Lar</li>
+<li>Prece pela Água Fluidificada</li>
+<li>Prece de Abertura com Bezerra de Menezes</li>
+<li>Prece para Começar o Evangelho no Lar pela Primeira Vez</li>
+</ul>
+</div>
+<p class="ptit">Na assinatura você tem:</p>
 <ul>
 <li>Uma prece nova para cada dia do ano</li>
 <li>Busca por tema: ansiedade, medo, luto, doença, família e muito mais</li>
@@ -200,9 +230,24 @@ footer a{color:var(--acc)}
 <p class="msg ok" id="okEntrar" role="status" hidden></p>
 <button class="cta" id="btnEntrar" type="submit">Entrar</button>
 </form>
-<button class="link" id="esqueci" type="button">Esqueci minha senha ou é meu primeiro acesso</button>
+<button class="full" id="irPrimeiro" type="button">Acabei de assinar: criar minha senha</button>
+<button class="link" id="esqueci" type="button">Esqueci minha senha</button>
 <p class="sm">Ainda não assina? <a class="assinar" href="#" target="_blank" rel="noopener">Conheça a assinatura</a>.</p>
 <button class="link" id="voltar" type="button">‹ Voltar para a prece de hoje</button>
+</section>
+
+<section class="conta" id="primeiro" hidden>
+<h2>Criar minha senha</h2>
+<p>Acabou de assinar? Digite o e-mail que você usou na compra. Vamos mandar um e-mail com o botão para você criar a sua senha.</p>
+<form id="formPrimeiro" novalidate>
+<label for="email1">Seu e-mail</label>
+<input id="email1" type="email" autocomplete="email" inputmode="email" placeholder="seuemail@exemplo.com">
+<p class="msg err" id="errPrimeiro" role="alert" hidden></p>
+<p class="msg ok" id="okPrimeiro" role="status" hidden></p>
+<button class="cta" type="submit">Enviar o e-mail para criar a senha</button>
+</form>
+<p class="sm">Já criou a senha? <button class="link" id="irEntrar" type="button">Entrar</button></p>
+<button class="link" id="voltar2" type="button">‹ Voltar para a prece de hoje</button>
 </section>
 
 <section class="conta" id="senha" hidden>
@@ -220,6 +265,12 @@ footer a{color:var(--acc)}
 
 <p class="to" id="to">Carregando a prece de hoje…</p>
 <div class="prayer" id="prayer"></div>
+<section class="lockbox" id="lockBox" hidden>
+<p class="lk1">🔒 Esta prece faz parte da assinatura.</p>
+<p>Na assinatura você lê todas as 390 preces, cada uma com uma mensagem para refletir, e recebe uma prece nova a cada dia.</p>
+<a class="btn cta assinar" href="#" target="_blank" rel="noopener">Quero assinar</a>
+<button class="full" id="lockEntrar" type="button">Já sou assinante: entrar</button>
+</section>
 
 <section class="refl" id="reflBox" aria-labelledby="rt" hidden>
 <h2 id="rt">Para refletir</h2>
@@ -237,6 +288,12 @@ footer a{color:var(--acc)}
 <a class="btn" id="wa" href="#" target="_blank" rel="noopener">Enviar no WhatsApp</a>
 <button id="size" aria-label="Alterar tamanho da letra">A+ Letra maior</button>
 </div>
+
+<section class="convite" id="convite" hidden>
+<p>Ainda não é assinante?</p>
+<a class="btn assinar" href="#" target="_blank" rel="noopener">Quero assinar</a>
+<p class="doa">Sua assinatura mantém o app no ar, e parte do valor das assinaturas é destinada a doações.</p>
+</section>
 
 <section class="quiet" id="quietBox">
 <svg class="ring" viewBox="0 0 92 92" aria-hidden="true"><circle class="bgc" cx="46" cy="46" r="40"/><circle class="fg" id="arc" cx="46" cy="46" r="40" stroke-dasharray="251.3" stroke-dashoffset="0"/><text id="secs" x="46" y="53" text-anchor="middle">60</text></svg>
@@ -266,7 +323,7 @@ footer a{color:var(--acc)}
 // Configuração do app pago
 const SB_URL='https://gnmhiuoonoorozeyncpm.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdubWhpdW9vbm9vcm96ZXluY3BtIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4OTg0ODUsImV4cCI6MjExMzQ3NDQ4NX0.XiVHzABIz5RiLwIgVeJY0ccCZj5wtkrmMh1aWc4r21c';
-const CHECKOUT=''; // link de compra da Hotmart (preencher quando o produto existir)
+const CHECKOUT='https://pay.hotmart.com/A109188402Y'; // link de compra da Hotmart
 
 const $=i=>document.getElementById(i);
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -293,60 +350,68 @@ function results(){
   let L=DB.preces;
   if(tema)L=L.filter(p=>p.tm.includes(tema));
   if(who)L=L.filter(p=>p.a===who);
-  if(q){const w=norm(q).split(/\s+/).filter(Boolean);L=L.filter(p=>{const h=norm(p.t+' '+p.tm.map(t=>TN[t]).join(' ')+' '+p.a+' '+p.x.join(' '));return w.every(x=>h.includes(x))})}
+  if(q){const w=norm(q).split(/\s+/).filter(Boolean);L=L.filter(p=>{const h=norm(p.t+' '+p.tm.map(t=>TN[t]).join(' ')+' '+p.a+' '+(p.x||[]).join(' '));return w.every(x=>h.includes(x))})}
+  if(!paid)L=L.filter(p=>!p.lk).concat(L.filter(p=>p.lk)); // visitante: abertas primeiro
   return L;
 }
-function clear(){$('to').textContent='';$('prayer').innerHTML='';$('reflBox').hidden=true;$('acts').hidden=true}
+function clear(){$('to').textContent='';$('prayer').innerHTML='';$('reflBox').hidden=true;$('acts').hidden=true;$('lockBox').hidden=true}
 function render(e){
   $('theme').textContent=e.t;
   $('to').textContent=TO[e.a];
+  $('lockBox').hidden=!e.lk;
+  if(e.lk){$('prayer').innerHTML='';$('reflBox').hidden=true;$('acts').hidden=true;cur='';return}
   $('prayer').innerHTML=paras(e.x);
   $('reflBox').hidden=false;$('acts').hidden=false;
   if(e.m){$('rt').textContent='Mensagem: '+e.mt;$('refl').innerHTML=paras(e.m);$('src').textContent='Do livro Luz para a Alma'}
   else{$('rt').textContent='Para refletir com Kardec';$('refl').innerHTML=paras([e.r]);$('src').textContent='Para ler: '+e.f}
   cur=e.t+'\n\n'+e.x.join('\n\n');
-  $('wa').href='https://wa.me/?text='+encodeURIComponent(cur+'\n\nCanal Espiritismo Allan Kardec: youtube.com/@espiritismoallankardec');
+  $('wa').href='https://wa.me/?text='+encodeURIComponent(cur+'\n\nReceba uma prece por dia, grátis, no app Prece Espírita Diária: '+location.origin+location.pathname.replace(/index\.html$/,'')+'\n\nCanal Espiritismo Allan Kardec: youtube.com/@espiritismoallankardec');
 }
 function hojeTxt(d){return DIAS[d.getDay()]+', '+d.getDate()+' de '+MESES[d.getMonth()]}
 
+let ultimaTela=null;
 function show(){
+  if(view!==ultimaTela){for(const i of['errEntrar','okEntrar','errPrimeiro','okPrimeiro','errSenha'])msg(i,'');ultimaTela=view}
   const busca=mode==='tema',lar=mode==='lar';
   $('tDia').setAttribute('aria-selected',mode==='dia'&&!view);$('tTema').setAttribute('aria-selected',busca&&!view);$('tLar').setAttribute('aria-selected',lar&&!view);
   document.body.classList.toggle('compact',mode!=='dia'||!!view);
   document.body.classList.toggle('big',big);
   $('size').textContent=big?'Letra normal':'A+ Letra maior';
   $('conta').textContent=logged?'Sair da conta':'Já sou assinante: entrar';$('conta').hidden=!logged&&!!view;
-  for(const id of['find','lar','gate','entrar','senha'])$(id).hidden=true;
-  $('navDia').hidden=true;$('quietBox').hidden=false;
+  $('contaTopo').hidden=logged||!!view; // só para visitante; sair fica no rodapé
+  for(const id of['find','lar','gate','entrar','senha','primeiro'])$(id).hidden=true;
+  $('navDia').hidden=true;$('quietBox').hidden=false;$('convite').hidden=true;
 
   if(view){ // telas de conta
     clear();$('quietBox').hidden=true;$(view).hidden=false;
-    $('theme').textContent=view==='senha'?'Criar sua senha':'Entrar';
+    $('theme').textContent=view==='senha'?'Criar sua senha':view==='primeiro'?'Primeiro acesso':'Entrar';
     $('date').textContent=view==='senha'?'Falta só um passo':'Para assinantes';
     return;
   }
-  if(!paid&&mode!=='dia'){ // conteúdo de assinante
+  $('aviso').hidden=true;
+  if(!paid&&mode!=='dia'&&!DB){ // sem catálogo (sem internet): só o aviso de assinatura
     clear();$('quietBox').hidden=true;$('gate').hidden=false;
-    $('theme').textContent=lar?'Evangelho no Lar':'Procurar prece';
+    $('theme').textContent=lar?'Evangelho no Lar':'Buscar prece';
     $('date').textContent='Para assinantes';
     $('gateTxt').textContent=logged
       ?'Sua conta está aberta, mas não encontramos uma assinatura ativa. Se você acabou de assinar, aguarde alguns minutos e toque em “Tentar de novo”.'
-      :(lar?'O passo a passo do Evangelho no Lar e as preces para a reunião em família':'Mais de 380 preces para cada momento da vida, com busca por tema')+' ficam na assinatura. A prece do dia continua gratuita para todos.';
-    $('retry').hidden=!logged;$('gateEntrar').hidden=logged;
+      :(lar?'Acima está o passo a passo, que é aberto a todos. As preces para a reunião em família':'As preces para cada momento da vida, com busca por tema,')+' ficam na assinatura. A prece do dia continua gratuita para todos.';
+    $('retry').hidden=!logged;$('gateEntrar').hidden=logged;$('previaBusca').hidden=lar;$('previaLar').hidden=!lar;$('lar').hidden=!lar;$('lar').classList.add('so-roteiro');
     return;
   }
-  if(!paid){ // prece do dia gratuita
+  if(!paid&&mode==='dia'){ // prece do dia gratuita
     const d=new Date();
     $('date').textContent='Hoje, '+hojeTxt(d);
-    if(HOJE){render(HOJE)}else{clear();$('theme').textContent='Prece de hoje';$('to').textContent='Não foi possível carregar a prece de hoje. Verifique a internet e abra o app de novo.'}
+    if(HOJE){render(HOJE);$('convite').hidden=false}else{clear();$('theme').textContent='Prece de hoje';$('to').textContent='Não foi possível carregar a prece de hoje. Verifique a internet e abra o app de novo.'}
     return;
   }
-  $('find').hidden=!busca;$('lar').hidden=!lar;
+  $('find').hidden=!busca;$('lar').hidden=!lar;$('lar').classList.remove('so-roteiro');
+  if(!paid){$('aviso').hidden=false;$('avisoTxt').textContent=logged?'Sua conta está aberta, mas não encontramos uma assinatura ativa. Se acabou de assinar, aguarde alguns minutos e abra o app de novo. As preces com cadeado ficam na assinatura.':'As preces com cadeado fazem parte da assinatura. As outras são abertas para todos.'}
   if(lar){
-    const L=DB.preces.filter(p=>p.tm.includes('lar'));
+    let L=DB.preces.filter(p=>p.tm.includes('lar'));if(!paid)L=L.filter(p=>!p.lk).concat(L.filter(p=>p.lk));
     $('date').textContent='Uma vez por semana, em família';
-    $('larList').innerHTML=L.map(p=>'<li><button data-id="'+esc(p.id)+'" aria-current="'+(p.id===sel)+'"><span>'+esc(p.t)+'</span><small>'+esc(TO[p.a])+'</small></button></li>').join('');
-    const e=BY[sel]&&L.includes(BY[sel])?BY[sel]:L[0];if(!e){clear();return}sel=e.id;
+    $('larList').innerHTML=L.map(p=>'<li><button'+(p.lk?' class="lkd"':'')+' data-id="'+esc(p.id)+'" aria-current="'+(p.id===sel)+'"><span>'+esc(p.t)+'</span><small>'+esc(TO[p.a])+'</small></button></li>').join('');
+    const e=BY[sel]&&L.includes(BY[sel])?BY[sel]:(L.find(p=>!p.lk)||L[0]);if(!e){clear();return}sel=e.id;
     $('larList').querySelector('[data-id="'+e.id+'"]').setAttribute('aria-current','true');
     render(e);return;
   }
@@ -361,11 +426,11 @@ function show(){
   [...$('who').querySelectorAll('button')].forEach(b=>b.setAttribute('aria-pressed',b.dataset.w===who));
   const L=results();
   $('hits').textContent=L.length?(L.length===1?'1 prece encontrada':L.length+' preces encontradas'):'Nenhuma prece encontrada. Tente outra palavra ou escolha “Todos”.';
-  $('list').innerHTML=L.map(p=>'<li><button data-id="'+esc(p.id)+'" aria-current="'+(p.id===sel)+'"><span>'+esc(p.t)+'</span><small>'+esc(TO[p.a])+'</small></button></li>').join('');
+  $('list').innerHTML=L.map(p=>'<li><button'+(p.lk?' class="lkd"':'')+' data-id="'+esc(p.id)+'" aria-current="'+(p.id===sel)+'"><span>'+esc(p.t)+'</span><small>'+esc(TO[p.a])+'</small></button></li>').join('');
   $('date').textContent=tema?'Para momentos de '+TN[tema].toLowerCase():'Escolha a prece de que você precisa';
-  const e=BY[sel]&&L.includes(BY[sel])?BY[sel]:L[0];
+  const e=BY[sel]&&L.includes(BY[sel])?BY[sel]:(L.find(p=>!p.lk)||L[0]);
   if(e){sel=e.id;render(e);const b=$('list').querySelector('[data-id="'+e.id+'"]');if(b)b.setAttribute('aria-current','true')}
-  else{$('theme').textContent='Procurar prece';clear()}
+  else{$('theme').textContent='Buscar prece';clear()}
 }
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2600)}
 function setDB(d){
@@ -382,6 +447,9 @@ async function carregar(){
   logged=!!session;
   if(logged){
     try{
+      const ok=await sb.rpc('tem_assinatura');
+      if(ok.error)throw ok.error;
+      if(!ok.data)throw 'sem';
       const [p,d,f,t]=await Promise.all([
         sb.from('preces').select('id,a,t,tm,x,mt,m,src,r,f'),
         sb.from('preces_dias').select('pos,prece_id').order('pos'),
@@ -395,9 +463,24 @@ async function carregar(){
       }
       store.del('prece-db');
     }catch(e){
-      const c=store.get('prece-db'); // sem internet: usa a cópia guardada
-      if(c&&c.preces&&c.preces.length){setDB(c);paid=true;return}
+      if(e==='sem')store.del('prece-db');
+      else{const c=store.get('prece-db'); // sem internet: usa a cópia guardada
+      if(c&&c.preces&&c.preces.length){setDB(c);paid=true;return}}
     }
+  }
+  // Visitante: catálogo (só títulos) + as preces abertas
+  try{
+    const [c,g,t]=await Promise.all([
+      sb.rpc('catalogo'),
+      sb.from('preces').select('id,a,t,tm,x,mt,m,src,r,f').eq('gratis',true),
+      sb.from('preces_temas').select('chave,nome,ordem').order('ordem')]);
+    if(c.error||g.error||t.error)throw c.error||g.error||t.error;
+    const G=new Map(g.data.map(x=>[x.id,x]));
+    const db={preces:c.data.map(x=>G.get(x.id)||{id:x.id,a:x.a,t:x.t,tm:x.tm,lk:true}).sort((a,b)=>a.t.localeCompare(b.t,'pt')),dias:[],fixas:{},temas:t.data.map(x=>[x.chave,x.nome])};
+    store.set('prece-cat',db);setDB(db);
+  }catch(e){
+    const c=store.get('prece-cat');
+    if(c&&c.preces&&c.preces.length)setDB(c);else DB=null;
   }
   try{
     const {data,error}=await sb.rpc('prece_do_dia');
@@ -413,13 +496,13 @@ function msg(id,t){$(id).textContent=t;$(id).hidden=!t}
 function traduz(e){
   const m=String(e&&e.message||e||'').toLowerCase();
   if(m.includes('invalid login'))return 'E-mail ou senha não conferem. Confira e tente de novo, ou toque em “Esqueci minha senha”.';
-  if(m.includes('rate')||m.includes('seconds'))return 'Aguarde um minuto antes de pedir outro e-mail.';
+  if(m.includes('rate')||m.includes('seconds'))return 'Muitos pedidos de e-mail seguidos. Aguarde um pouco e tente de novo mais tarde.';
   if(m.includes('password')&&m.includes('6'))return 'A senha precisa ter pelo menos 6 letras ou números.';
   if(m.includes('fetch')||m.includes('network'))return 'Sem conexão com a internet. Tente de novo.';
   return 'Não deu certo. Tente de novo em instantes.';
 }
 $('formEntrar').addEventListener('submit',async ev=>{
-  ev.preventDefault();msg('errEntrar','');
+  ev.preventDefault();msg('errEntrar','');msg('okEntrar','');
   const email=$('email').value.trim(),senha=$('pass').value;
   if(!email||!senha){msg('errEntrar','Digite seu e-mail e sua senha.');return}
   $('btnEntrar').disabled=true;$('btnEntrar').textContent='Entrando…';
@@ -430,14 +513,19 @@ $('formEntrar').addEventListener('submit',async ev=>{
   if(paid){toast('Que bom ter você aqui! Todas as preces estão liberadas.')}
   show();scrollTo(0,0);
 });
-$('esqueci').addEventListener('click',async()=>{
-  msg('errEntrar','');
-  const email=$('email').value.trim();
-  if(!email||!email.includes('@')){msg('errEntrar','Digite seu e-mail no campo acima e toque de novo em “Esqueci minha senha”.');$('email').focus();return}
+async function mandarLink(campo,err,ok,dica){
+  msg(err,'');msg(ok,'');
+  const email=$(campo).value.trim();
+  if(!email||!email.includes('@')){msg(err,dica);$(campo).focus();return}
   const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});
-  if(error){msg('errEntrar',traduz(error));return}
-  msg('okEntrar','Pronto! Enviamos um e-mail para '+email+'. Abra o e-mail e toque no link para criar sua senha. Se não chegar em alguns minutos, olhe a caixa de spam.');
-});
+  if(error){msg(err,traduz(error));return}
+  msg(ok,'Pronto! Enviamos um e-mail para '+email+'. Abra o e-mail e toque no botão “Criar minha senha”. Se não chegar em alguns minutos, olhe a caixa de spam.');
+}
+$('esqueci').addEventListener('click',()=>mandarLink('email','errEntrar','okEntrar','Digite seu e-mail no campo acima e toque de novo em “Esqueci minha senha”.'));
+$('formPrimeiro').addEventListener('submit',ev=>{ev.preventDefault();mandarLink('email1','errPrimeiro','okPrimeiro','Digite o e-mail que você usou na compra.')});
+$('irPrimeiro').addEventListener('click',()=>{$('email1').value=$('email').value;view='primeiro';show();scrollTo(0,0)});
+$('irEntrar').addEventListener('click',()=>{view='entrar';show();scrollTo(0,0)});
+$('voltar2').addEventListener('click',()=>{view='';show()});
 $('formSenha').addEventListener('submit',async ev=>{
   ev.preventDefault();msg('errSenha','');
   const s1=$('pass1').value,s2=$('pass2').value;
@@ -448,11 +536,13 @@ $('formSenha').addEventListener('submit',async ev=>{
   history.replaceState(null,'',location.pathname);
   view='';await carregar();toast('Senha criada! Guarde-a para entrar outras vezes.');show();scrollTo(0,0);
 });
+$('contaTopo').addEventListener('click',()=>$('conta').click());
 $('conta').addEventListener('click',async()=>{
   if(logged){await sb.auth.signOut();store.del('prece-db');mode='dia';await carregar();show();toast('Você saiu da conta.');return}
   view='entrar';show();scrollTo(0,0);
 });
 $('gateEntrar').addEventListener('click',()=>{view='entrar';show();scrollTo(0,0)});
+$('lockEntrar').addEventListener('click',()=>{view='entrar';show();scrollTo(0,0)});
 $('voltar').addEventListener('click',()=>{view='';show()});
 $('retry').addEventListener('click',async()=>{await carregar();show();if(!paid)toast('Ainda não encontramos a assinatura.')});
 for(const a of document.querySelectorAll('.assinar')){if(CHECKOUT){a.href=CHECKOUT}else{a.addEventListener('click',e=>{e.preventDefault();toast('As assinaturas abrem em breve.')})}}
