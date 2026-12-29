@@ -43,6 +43,8 @@ main{max-width:720px;margin:0 auto;padding:0 20px 40px}
 .prayer p{margin:0 0 .8em}
 .prayer p:first-child{font-style:italic;color:var(--acc)}
 .prayer p:last-child{font-weight:600;margin:0}
+.adendo{font:500 18px/1.45 system-ui,sans-serif;background:light-dark(#fff6e0,#2a2410);border-left:5px solid #c9962e;color:light-dark(#3a2a10,#f3e6c4);border-radius:10px;padding:14px 16px;margin:-12px 0 26px}
+.adendo b{display:block;margin-bottom:4px}
 .to{color:var(--soft);font-size:15px;margin:26px 0 0}
 .big .prayer{font-size:clamp(25px,5.6vw,29px)}.big .refl{font-size:20px}
 .convite{background:var(--panel);border-radius:18px;padding:22px;margin:0 0 30px;text-align:center}.convite p{font-size:20px;margin:0 0 14px}.convite .btn{background:var(--acc);border-color:var(--acc);color:#fff;font-size:19px;min-height:54px;padding:12px 28px;width:100%;max-width:340px}.convite[hidden]{display:none}.topo{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));z-index:2;background:rgba(255,255,255,.92);color:#1d2440;border:0;font-size:17px;min-height:46px;padding:8px 20px;box-shadow:0 2px 10px rgba(10,15,40,.25)}.topo:hover{background:#fff}.topo[hidden]{display:none}.aviso{background:var(--panel);border-radius:14px;padding:12px 16px;margin:16px 0 0;font-size:17px}.aviso[hidden],.lockbox[hidden]{display:none}.aviso a{color:var(--acc);font-weight:600}.lockbox{background:var(--panel);border-radius:18px;padding:22px;margin:0 0 28px;display:flex;flex-direction:column;gap:12px}.lockbox p{margin:0}.lk1{font-size:20px;font-weight:600}.list .lkd span::before{content:"🔒 ";font-size:15px}.previa{margin:0 0 6px}.previa[hidden]{display:none}.ptit{font-weight:600;margin:16px 0 6px}.temas{color:var(--soft);font-size:17px;margin:0}.gate ul.lock,ul.lock{list-style:none;padding:0;margin:0}ul.lock li{padding:8px 0 8px 30px;border-bottom:1px solid var(--line);position:relative}ul.lock li::before{content:"🔒";position:absolute;left:0;top:8px;font-size:16px}.lar.so-roteiro>.sm,.lar.so-roteiro>.list{display:none}.convite p.doa{font-size:16px;color:var(--soft);margin:14px 0 0}
@@ -265,6 +267,7 @@ footer a{color:var(--acc)}
 
 <p class="to" id="to">Carregando a prece de hoje…</p>
 <div class="prayer" id="prayer"></div>
+<div class="adendo" id="adendo" role="note" hidden></div>
 <section class="lockbox" id="lockBox" hidden>
 <p class="lk1">🔒 Esta prece faz parte da assinatura.</p>
 <p>Na assinatura você lê todas as 390 preces, cada uma com uma mensagem para refletir, e recebe uma prece nova a cada dia.</p>
@@ -354,17 +357,19 @@ function results(){
   if(!paid)L=L.filter(p=>!p.lk).concat(L.filter(p=>p.lk)); // visitante: abertas primeiro
   return L;
 }
-function clear(){$('to').textContent='';$('prayer').innerHTML='';$('reflBox').hidden=true;$('acts').hidden=true;$('lockBox').hidden=true}
+function clear(){$('to').textContent='';$('prayer').innerHTML='';$('reflBox').hidden=true;$('acts').hidden=true;$('lockBox').hidden=true;$('adendo').hidden=true}
 function render(e){
   $('theme').textContent=e.t;
   $('to').textContent=TO[e.a];
   $('lockBox').hidden=!e.lk;
+  $('adendo').hidden=!e.ad||!!e.lk;
   if(e.lk){$('prayer').innerHTML='';$('reflBox').hidden=true;$('acts').hidden=true;cur='';return}
   $('prayer').innerHTML=paras(e.x);
+  if(e.ad){$('adendo').innerHTML='<b>Precisa de ajuda?</b>';$('adendo').append(e.ad)}
   $('reflBox').hidden=false;$('acts').hidden=false;
   if(e.m){$('rt').textContent='Mensagem: '+e.mt;$('refl').innerHTML=paras(e.m);$('src').textContent='Do livro Luz para a Alma'}
   else{$('rt').textContent='Para refletir com Kardec';$('refl').innerHTML=paras([e.r]);$('src').textContent='Para ler: '+e.f}
-  cur=e.t+'\n\n'+e.x.join('\n\n');
+  cur=e.t+'\n\n'+e.x.join('\n\n')+(e.ad?'\n\nPrecisa de ajuda? '+e.ad:'');
   $('wa').href='https://wa.me/?text='+encodeURIComponent(cur+'\n\nReceba uma prece por dia, grátis, no app Prece Espírita Diária: '+location.origin+location.pathname.replace(/index\.html$/,'')+'\n\nCanal Espiritismo Allan Kardec: youtube.com/@espiritismoallankardec');
 }
 function hojeTxt(d){return DIAS[d.getDay()]+', '+d.getDate()+' de '+MESES[d.getMonth()]}
@@ -451,7 +456,7 @@ async function carregar(){
       if(ok.error)throw ok.error;
       if(!ok.data)throw 'sem';
       const [p,d,f,t]=await Promise.all([
-        sb.from('preces').select('id,a,t,tm,x,mt,m,src,r,f'),
+        sb.from('preces').select('id,a,t,tm,x,mt,m,src,r,f,ad'),
         sb.from('preces_dias').select('pos,prece_id').order('pos'),
         sb.from('preces_fixas').select('chave,prece_id'),
         sb.from('preces_temas').select('chave,nome,ordem').order('ordem')]);
@@ -472,7 +477,7 @@ async function carregar(){
   try{
     const [c,g,t]=await Promise.all([
       sb.rpc('catalogo'),
-      sb.from('preces').select('id,a,t,tm,x,mt,m,src,r,f').eq('gratis',true),
+      sb.from('preces').select('id,a,t,tm,x,mt,m,src,r,f,ad').eq('gratis',true),
       sb.from('preces_temas').select('chave,nome,ordem').order('ordem')]);
     if(c.error||g.error||t.error)throw c.error||g.error||t.error;
     const G=new Map(g.data.map(x=>[x.id,x]));
